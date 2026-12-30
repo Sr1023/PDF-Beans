@@ -1,0 +1,288 @@
+S|Spider-Man|web,Marvel,Peter Parker,superhero,Tom Holland|Brand New Day was the year's biggest movie
+S|The Odyssey|Christopher Nolan,Homer,Greek,ship,Matt Damon|Nolan's epic made more than $1.8 billion
+S|Avengers: Doomsday|Marvel,Robert Downey Jr.,superhero,villain,team|Opened December 18, straight past $1 billion
+S|Toy Story 5|Pixar,Woody,Buzz,Andy,cowboy|Opened to about $160 million in June
+S|Michael|Jackson,moonwalk,pop,glove,Thriller|First biopic ever to make $1 billion
+S|The Super Mario Galaxy Movie|Nintendo,plumber,Luigi,Bowser,video game|Spring's giant animated hit
+S|The Devil Wears Prada 2|Meryl Streep,fashion,magazine,Miranda,Anne Hathaway|The sequel arrived 20 years later
+S|Project Hail Mary|Ryan Gosling,space,Rocky,alien,astronaut|March's sci-fi hit
+S|The Hunger Games|Katniss,Haymitch,arena,tribute,district|Sunrise on the Reaping opened in November
+S|Minions|yellow,Gru,banana,goggles,Despicable Me|Minions & Monsters hit theaters July 1
+S|Obsession|horror,wish,crush,love,Nikki|Tiny-budget horror that made about $520 million
+S|Backrooms|yellow,hallway,maze,A24,horror|Directed by a 20-year-old YouTuber
+S|Resident Evil|zombie,video game,Umbrella,horror,virus|A new movie and a new game in one year
+S|Hoppers|Pixar,beaver,robot,animal,mind|Pixar's original spring movie
+S|Dune: Part Three|desert,sand,worm,Timothée Chalamet,spice|Opened the same day as Doomsday
+S|Grogu|baby,Yoda,Mandalorian,Star Wars,green|Got his own movie in May
+S|Moana|ocean,Maui,Disney,The Rock,island|The live-action remake came out in July
+S|Scream 7|Ghostface,mask,horror,knife,Sidney|Back in theaters in February
+S|Scary Movie|spoof,parody,horror,Wayans,funny|The series came back in June
+S|Disclosure Day|Steven Spielberg,alien,UFO,secret,government|Spielberg's June movie
+S|You Can See Everything|Nathan Fielder,Elizabeth Holmes,documentary,Theranos,prison|The strangest hit of the fall
+S|Wuthering Heights|Margot Robbie,Jacob Elordi,Heathcliff,Brontë,moors|The Valentine's Day movie everyone argued over
+S|Jumanji|game,jungle,The Rock,Kevin Hart,board|Open World set a Christmas Day record
+S|Practical Magic 2|witch,sisters,Sandra Bullock,Nicole Kidman,spell|The Owens sisters reunited in September
+S|The Drama|Zendaya,Robert Pattinson,wedding,couple,A24|One of three Zendaya movies this year
+S|One Battle After Another|Leonardo DiCaprio,Oscar,Paul Thomas Anderson,revolution,movie|Won Best Picture in March
+S|Sinners|vampire,Michael B. Jordan,twins,blues,Ryan Coogler|A record 16 Oscar nominations
+S|KPop Demon Hunters|Golden,Huntrix,Netflix,animated,singing|Won two Oscars, including Best Song
+S|James Bond|007,spy,Robert Pattinson,martini,agent|The new 007 was revealed November 16
+S|Heated Rivalry|hockey,Shane,Ilya,romance,HBO|Most-searched TV show in the US
+S|Off Campus|hockey,college,Prime Video,romance,book|The other hockey romance, out in May
+S|The Pitt|hospital,doctor,Noah Wyle,emergency,Pittsburgh|Best Drama at the Emmys, again
+S|Widow's Bay|Apple TV,Matthew Rhys,island,comedy,horror|Won a record 14 Emmys
+S|Euphoria|Zendaya,Sydney Sweeney,glitter,HBO,high school|Season 3 finally came after four years
+S|Stranger Things|Eleven,Hawkins,Upside Down,Demogorgon,Netflix|Fans waited for a secret episode in January
+S|Bridgerton|Netflix,Regency,ball,Lady Whistledown,Cinderella|Season 4 was Benedict and Sophie's story
+S|Love Island USA|villa,dating,Casa Amor,couple,bombshell|Bryce and Trinity won season 8
+S|The Traitors|castle,Alan Cumming,murder,faithful,cloak|Rob Rausch won season 4
+S|Survivor|island,tribe,Jeff Probst,torch,vote|Celebrated its 50th season
+S|Dancing with the Stars|mirrorball,ballroom,partner,judges,celebrity|Paralympian Ezra Frech won
+S|Summer House|Bravo,Hamptons,Amanda,West Wilson,reality|The cast scandal of the spring
+S|Malcolm in the Middle|Bryan Cranston,Frankie Muniz,family,brothers,sitcom|Came back for four episodes in April
+S|Scrubs|hospital,doctor,J.D.,Turk,Zach Braff|The revival brought everyone back
+S|The Late Show|Stephen Colbert,CBS,host,David Letterman,monologue|Signed off for good on May 21
+S|Saturday Night Live|sketch,NBC,New York,comedy,Lorne Michaels|The UK got its own version this year
+S|House of the Dragon|Targaryen,Game of Thrones,HBO,Westeros,fire|Among IMDb's top shows of the year
+S|The Boys|Homelander,superhero,Butcher,Prime Video,Supes|IMDb's No. 1 show of the year
+S|Harry Potter|wizard,Hogwarts,Hermione,wand,HBO|HBO's TV remake had everyone talking
+S|Ted Lasso|soccer,coach,Jason Sudeikis,mustache,believe|Back for a new season
+S|Lanterns|green,ring,HBO,superhero,DC|New HBO superhero series
+S|Carrie|prom,blood,Stephen King,telekinesis,bully|Remade as a TV series
+S|The Oscars|Academy,gold,statue,award,movies|Held March 15
+S|The Emmys|TV,award,gold,statue,trophy|Mariska Hargitay hosted
+S|Eurovision|song,contest,Europe,countries,singing|Bulgaria won with "Bangaranga"
+S|Hacks|Jean Smart,comedian,Las Vegas,Ava,HBO|Jean Smart won her fifth Emmy for it
+S|Angry Birds|pig,slingshot,app,red,game|The third movie came out for Christmas
+M|Bad Bunny|Puerto Rico,Spanish,Super Bowl,reggaeton,rapper|Halftime show, top Grammy, No. 1 on Spotify
+M|Taylor Swift|Travis Kelce,Eras,singer,Swifties,blonde|Got married at Madison Square Garden
+M|The Fate of Ophelia|Taylor Swift,Showgirl,Shakespeare,Hamlet,song|Video of the Year at the VMAs
+M|BTS|K-pop,ARMY,Jungkook,boy band,military|Reunited for the biggest tour of the year
+M|Bieberchella|Justin,Coachella,laptop,YouTube,festival|He sang along to his old videos on a laptop
+M|Coachella|festival,desert,California,music,April|Sabrina, Justin Bieber and Karol G headlined
+M|Choosin' Texas|Ella Langley,country,cowboy,number one,song|A record 30 weeks at No. 1
+M|Ella Langley|country,Choosin' Texas,singer,Dandelion,Alabama|The breakout star of the year
+M|Olivia Dean|Man I Need,British,singer,Grammy,soul|Won Best New Artist
+M|Bruno Mars|I Just Might,singer,Uptown Funk,tour,Hawaii|Second-biggest tour of the year
+M|Harry Styles|One Direction,British,disco,Watermelon Sugar,singer|New album in March
+M|Ariana Grande|ponytail,Glinda,Wicked,Thank U Next,singer|Released her eighth album, petal
+M|Olivia Rodrigo|Drivers License,singer,purple,Guts,Sour|Threw an all-women festival for charity
+M|Sabrina Carpenter|Espresso,short,blonde,singer,Coachella|Brought Madonna out at Coachella
+M|Chappell Roan|Pink Pony Club,drag,Hot to Go,makeup,Midwest|Raised $2 million with two shows
+M|Madonna|Vogue,Material Girl,Like a Virgin,pop,eighties|Artist of the Year at the VMAs
+M|Lady Gaga|Poker Face,meat dress,Bad Romance,Little Monsters,singer|Had her first baby in June
+M|Kendrick Lamar|rapper,Not Like Us,Compton,Drake,Pulitzer|Now has the most Grammys of any rapper
+M|Drake|rapper,Canada,Toronto,Hotline Bling,Kendrick|Spotify's top artist in the US
+M|Dua Lipa|Levitating,singer,British,Callum Turner,New Rules|Had a Sicilian wedding in Chanel
+M|Zara Larsson|Midnight Sun,Lush Life,Sweden,singer,dolphin|Owned the summer
+M|KATSEYE|girl group,Gnarly,Gap,K-pop,Netflix|One of TikTok's top artists of the year
+M|Noah Kahan|Stick Season,Vermont,folk,beard,singer|Released The Great Divide
+M|Morgan Wallen|country,mullet,chair,singer,Tennessee|Top album on Billboard's year-end chart
+M|Karol G|Latina,Colombia,singer,Coachella,reggaeton|Coachella's first Latina headliner
+M|Charli XCX|Brat,green,British,singer,party|Made the songs for Wuthering Heights
+M|Miley Cyrus|Hannah Montana,Wrecking Ball,Flowers,Disney,tongue|Got married in Palm Springs
+M|Dolly Parton|Jolene,country,9 to 5,Tennessee,wig|The whole country said goodbye in August
+M|Billie Eilish|green hair,whisper,Finneas,Birds of a Feather,singer|"Wildflower" won Song of the Year
+M|Spotify Wrapped|year,listen,songs,December,streaming|Bad Bunny topped it for a fifth time
+M|The Grammys|music,award,trophy,gramophone,singer|A Spanish-language album won for the first time
+M|Halftime Show|Super Bowl,concert,football,perform,middle|Even the World Cup final had one
+M|Mariah Carey|Christmas,high note,All I Want,whistle,diva|Finally ended "Choosin' Texas" at No. 1
+M|The Weeknd|Blinding Lights,Canadian,singer,Abel,After Hours|One of the three biggest tours of the year
+M|Justin Bieber|Baby,Canadian,Hailey,singer,Swag|Headlined Coachella for the first time
+M|Demi Lovato|Disney,Camp Rock,Selena Gomez,singer,Sonny|Reunited with an old Disney friend
+M|Cardi B|rapper,Bodak Yellow,WAP,nails,Bronx|Little Miss Drama was a top rap tour
+M|Cher|Believe,Sonny,singer,autotune,diva|Read out the wrong winner at the Grammys
+M|Ed Sheeran|ginger,guitar,British,Shape of You,singer|A tour row with Macklemore made headlines
+M|sombr|back to friends,singer,curly,lowercase,indie|Had a top-three song on Spotify
+C|Zendaya|Tom Holland,Euphoria,Spider-Man,Dune,actress|Huge movies and a secret wedding
+C|Tom Holland|Zendaya,Spider-Man,British,actor,Marvel|Married in secret, then ruled the box office
+C|Robert Pattinson|Twilight,Edward,Batman,vampire,Bond|The joke was that he's in every movie
+C|Travis Kelce|Taylor Swift,Chiefs,football,Jason,tight end|The groom of the year
+C|Adam Sandler|Happy Gilmore,comedian,Billy Madison,Waterboy,golf|Officiated Taylor and Travis's wedding
+C|Noah Wyle|The Pitt,ER,doctor,actor,sexiest|Sexiest Man Alive at 55
+C|Brooklyn Beckham|David,Victoria,Nicola Peltz,parents,son|His long statement about his family went viral
+C|Victoria Beckham|Spice Girls,Posh,David,fashion,Brooklyn|Went viral for not cheering at the World Cup
+C|Kelly Clarkson|American Idol,talk show,Since U Been Gone,singer,Stronger|Feuded with a shop over a mechanical bird
+C|Timothée Chalamet|Wonka,Kylie Jenner,Dune,Marty Supreme,actor|Annoyed the ballet and opera worlds
+C|Leonardo DiCaprio|Titanic,actor,Jack,Oscar,Inception|Went viral at the Golden Globes
+C|Sydney Sweeney|Euphoria,jeans,blonde,actress,White Lotus|An ad had everyone arguing again
+C|Beyoncé|Jay-Z,Destiny's Child,Single Ladies,Bey Hive,singer|First Met Gala in ten years
+C|Stephen Colbert|Late Show,CBS,host,comedian,glasses|Paul McCartney joined his last show
+C|Nathan Fielder|The Rehearsal,Canadian,awkward,comedian,Elizabeth Holmes|Made the most talked-about documentary
+C|Elizabeth Holmes|Theranos,blood,black turtleneck,prison,deep voice|Starred in a movie from prison
+C|Jensen Huang|Nvidia,leather jacket,CEO,chips,AI|Lost his job, then got it back
+C|Elon Musk|Tesla,SpaceX,Twitter,rich,Mars|Became the first trillionaire
+C|Snoop Dogg|rapper,weed,Gin and Juice,Long Beach,Martha Stewart|Cheered his way through the Winter Olympics
+C|Michael B. Jordan|Creed,Black Panther,Sinners,Killmonger,actor|Took his Oscar to In-N-Out
+C|Tom Cruise|Top Gun,Mission: Impossible,stunts,Scientology,actor|His movie Digger was a giant flop
+C|Selena Gomez|Disney,Rare Beauty,Benny Blanco,Only Murders,singer|Made up with Demi Lovato
+C|MrBeast|YouTube,money,challenge,Feastables,Jimmy|Showed up on Survivor with a coin flip
+C|Nicole Kidman|Australian,AMC,actress,Keith Urban,Moulin Rouge|Co-chaired the Met Gala
+C|Anna Wintour|Vogue,sunglasses,bob,fashion,Met Gala|Prada's real-life inspiration had a big year
+C|Drew Barrymore|E.T.,talk show,50 First Dates,actress,Charlie's Angels|"Kinda chic to be in your 50s"
+C|Tilly Norwood|AI,actress,fake,computer,Hollywood|Glitched in a live TV interview
+C|JoJo Siwa|bow,Dance Moms,ponytail,glitter,Karma|Split from Chris Hughes in November
+C|Margot Robbie|Barbie,Australian,Harley Quinn,actress,Wolf of Wall Street|Wore corsets for a whole press tour
+C|Kylie Jenner|Kardashian,lips,makeup,Timothée,Stormi|Her bedazzled birthday cake went viral
+C|Hailey Bieber|Justin,Rhode,model,Baldwin,smoothie|Everyone wore her eye patches
+C|Christopher Nolan|Oppenheimer,director,Inception,Batman,The Odyssey|Shot a whole movie on IMAX film
+C|Tim Cook|Apple,CEO,iPhone,Steve Jobs,Alabama|Stepped down after 15 years
+C|Donald Trump|president,MAGA,red,White House,Republican|In the headlines all year, every year
+C|Barack Obama|president,Michelle,Chicago,hope,first Black|Opened his Presidential Center in June
+C|Count Binface|trash can,British,election,space,costume|A man dressed as a bin ran for Parliament
+C|The Met Gala|fashion,museum,Anna Wintour,red carpet,May|The dress code was "Fashion is Art"
+C|Sexiest Man Alive|People,magazine,handsome,hot,Noah Wyle|This year it was a TV doctor
+I|Punch the Monkey|Japan,zoo,plush,IKEA,orangutan|The baby macaque who loved a stuffed toy
+I|Jimothy|raccoon,Seattle,round,spine,short|The oddly shaped star of the summer
+I|Mogging|looks,better,outshine,jaw,handsome|Collins Dictionary's Word of the Year
+I|Looksmaxxing|face,jaw,handsome,mewing,improve|Went mainstream in 2026
+I|Sleepmaxxing|bed,mouth tape,night,magnesium,rest|One of the year's most-searched "maxxes"
+I|Nonnamaxxing|Italian,grandma,cook,slow,pasta|Living like an Italian grandmother
+I|Slopaganda|AI,fake,politics,Oxford,word|Oxford's Word of the Year
+I|AI Slop|fake,generated,video,junk,artificial|It was all over every feed
+I|Aura Farming|cool,points,pose,boat,vibe|Doing things only to look cool
+I|Whimsy|playful,fun,fairy,silly,magic|The year's softest trend
+I|LARPing|pretend,costume,role,fake,fantasy|New meaning: calling someone a poser
+I|Huss|breathe,run,hustle,basketball,Roblox|The sound of someone working hard
+I|Cortisol Spike|stress,hormone,anxiety,level,high|The meme for anything stressful
+I|Kinda Chic|classy,fashion,French,elegant,stylish|The catchphrase of the summer
+I|Fruit Love Island|AI,TikTok,banana,strawberry,dating|AI fruit found love in March
+I|2016|year,nostalgia,Snapchat,ten,throwback|"2026 is the new 2016"
+I|Nihilist Penguin|bird,mountain,Antarctica,walk,alone|He left the group and never looked back
+I|Scuba Dance|TikTok,dive,swim,underwater,arms|A top US TikTok trend of the year
+I|Six-Seven|number,hands,kids,meme,basketball|Still haunting teachers everywhere
+I|Doomscrolling|phone,news,bad,thumb,endless|We all did it
+I|Conformity Gate|Stranger Things,Netflix,finale,theory,secret|The hunt for an episode that never existed
+I|Scientology Speedrun|TikTok,run,church,building,Tom Cruise|The strangest trend of April
+I|Gargoyle Pledge|fraternity,silver,paint,statue,basement|"This is just my skin"
+I|Brain Rot|internet,scroll,mind,kids,nonsense|The year began with a vow to quit it
+I|Deepfake|AI,video,face,real,celebrity|Harder to spot than ever this year
+I|TikTok|app,video,dance,scroll,China|Where most of these cards began
+I|Algorithm|feed,computer,recommend,math,social media|It decides what you see
+I|Screen Time|phone,hours,limit,app,kids|The year people tried to cut it down
+I|Labubu|doll,toothy,blind box,keychain,monster|Lost its crown to the squishy
+I|Squishy|squeeze,toy,soft,stress,foam|The toy craze of the year
+I|NeeDoh|squishy,toy,cube,squeeze,sold out|Stores had hours-long lines
+I|Lobster Salad|seafood,nanny,Hilton,claws,lunch|The nanny order that split the internet
+I|BookTok|read,novel,TikTok,romance,library|Turned hockey books into hit shows
+I|Romantasy|book,dragon,fairy,love,magic|Fourth Wing casting had fans fuming
+I|Fan Edit|video,music,clip,slow motion,TikTok|Heated Rivalry fans couldn't stop making them
+I|Microdrama|phone,vertical,short,episode,soap opera|Tiny soaps took over phones
+I|Baby Hippo|zoo,Moo Deng,pygmy,cute,water|A Virginia zoo asked for name ideas
+I|Lookalike Contest|celebrity,twin,resemble,park,winner|New York held one for Jensen Huang
+I|Mechanical Bird|Kelly Clarkson,toy,shop,sing,wind-up|Her name is Molly
+I|Fairs|British,agree,okay,enough,slang|Short for "fair enough"
+I|Reaction Image|meme,reply,comment,picture,face|2026 was a golden age for them
+P|World Cup|soccer,FIFA,goal,country,trophy|Hosted by the US, Canada and Mexico
+P|Spain|Madrid,Barcelona,flamenco,paella,Europe|World Cup champions, and got an eclipse too
+P|Lionel Messi|Argentina,soccer,Miami,Barcelona,goat|Played in his sixth World Cup
+P|Kylian Mbappé|France,soccer,Real Madrid,fast,Paris|Won the Golden Boot
+P|Erling Haaland|Norway,Viking,soccer,Manchester City,blond|Took home a stuffed raccoon
+P|Harry Kane|England,soccer,captain,Bayern,Tottenham|Lost his voice at the World Cup
+P|Hydration Break|water,drink,soccer,pause,hot|Got booed at the World Cup
+P|Viking Row|Norway,boat,oar,sit,celebrate|The celebration of the World Cup
+P|New York Knicks|basketball,NBA,Madison Square Garden,orange,Jalen Brunson|First title since 1973
+P|Jalen Brunson|Knicks,basketball,New York,point guard,short|45 points in the winning game
+P|San Antonio Spurs|basketball,Texas,Wembanyama,NBA,Tim Duncan|Lost the NBA Finals in five games
+P|Super Bowl|football,NFL,commercials,halftime,Sunday|Seattle 29, New England 13
+P|Seattle Seahawks|football,bird,NFL,Super Bowl,green|Super Bowl champions
+P|New England Patriots|football,Tom Brady,Boston,NFL,Belichick|Lost this year's Super Bowl
+P|Alysa Liu|figure skating,gold,striped hair,Olympics,jump|First US women's skating gold in 24 years
+P|Ilia Malinin|figure skating,quad,backflip,jump,Olympics|The Quad God landed a backflip
+P|Mikaela Shiffrin|ski,slalom,Olympics,gold,Colorado|Ended an eight-year gold drought
+P|Lindsey Vonn|ski,downhill,crash,knee,Olympics|Her comeback ended in a crash
+P|Winter Olympics|snow,Italy,medal,ice,skiing|Milan and Cortina, in February
+P|Curling|stone,ice,broom,sweep,Canada|Canada was accused of double-touching
+P|Hockey|puck,ice,stick,goalie,NHL|US men and women both won Olympic gold
+P|Figure Skating|ice,spin,jump,Olympics,twirl|The Olympic event everyone watched
+P|Milwaukee Brewers|baseball,Wisconsin,beer,World Series,team|Won their first World Series
+P|World Series|baseball,October,MLB,championship,pennant|Milwaukee beat Tampa Bay
+P|Lockout|baseball,strike,owners,players,contract|Baseball ended the year in one
+P|WNBA|basketball,women,Caitlin Clark,league,hoops|A second-year team won it all
+P|Golden State Valkyries|WNBA,San Francisco,basketball,women,Warriors|Champions in only their second season
+P|Indiana Hoosiers|football,college,undefeated,Mendoza,Big Ten|Went 16-0 for their first title
+P|Marathon|run,26,race,miles,long|Someone finally ran one in under two hours
+P|Olympic Torch|flame,carry,run,fire,ceremony|The Heated Rivalry stars carried it
+P|Gold Medal|first,Olympics,win,silver,neck|Some broke right after the ceremony
+P|Backflip|jump,upside down,gymnast,air,backwards|Legal in figure skating again
+P|Formula One|racing,car,Ferrari,driver,track|Kimi Antonelli became champion
+P|Penalty Kick|soccer,goalie,shoot,foul,spot|The scariest moment of any World Cup
+P|Eileen Gu|ski,China,model,freestyle,Olympics|Among the most-searched athletes
+P|Stanley Cup|hockey,NHL,trophy,ice,water bottle|Its playoff MVP was the oldest ever
+N|Artemis II|moon,NASA,astronaut,rocket,Apollo|First crew around the moon since 1972
+N|The Far Side of the Moon|dark,space,behind,Pink Floyd,Earth|Seen by human eyes again in April
+N|Astronaut|space,NASA,rocket,moon,suit|Four of them broke the distance record
+N|Solar Eclipse|sun,moon,dark,glasses,block|Spain and Iceland went dark on August 12
+N|America's 250th Birthday|1776,July,independence,USA,anniversary|The big party was on July 4
+N|Fireworks|July,explode,sky,loud,sparkler|There were a lot of them this July 4
+N|Midterm Elections|vote,Congress,November,president,ballot|A record 124 million people voted
+N|Blue Wave|Democrat,election,ocean,color,win|Democrats took back Congress
+N|Semiquincentennial|250,America,anniversary,birthday,1776|Good luck. It means a 250th anniversary
+N|Strait of Hormuz|Iran,oil,ship,water,Middle East|Its closure sent oil prices soaring
+N|Gas Prices|car,pump,expensive,fuel,oil|Went up with the war in Iran
+N|Nicolás Maduro|Venezuela,president,captured,dictator,tracksuit|Seized by US forces in January
+N|Heat Wave|hot,summer,temperature,sun,sweat|What summer feels like now
+N|SpaceX|Elon Musk,rocket,Mars,launch,Starlink|Went public in June
+N|Trillionaire|money,rich,Elon Musk,billion,zeros|The first one ever
+N|IPO|stock,company,public,Wall Street,shares|Two record-breakers in one year
+N|ChatGPT|AI,OpenAI,ask,robot,write|You know somebody who asks it everything
+N|Claude|AI,Anthropic,chatbot,French,assistant|Its maker had a record stock market debut
+N|Nvidia|chips,Jensen Huang,AI,computer,graphics|The CEO drama of the year
+N|Foldable iPhone|Apple,bend,screen,Samsung,Duo|Apple's first one costs $1,999 and up
+N|Siri|Apple,iPhone,voice,ask,Hey|Got a big AI makeover
+N|Smart Glasses|wear,camera,eyes,Meta,see|Samsung joined the race
+N|Brick|phone,block,wall,build,house|Also the gadget that locks your apps
+N|Prediction Market|bet,Kalshi,Polymarket,gamble,odds|You could bet on almost anything
+N|Spirit Airlines|yellow,cheap,plane,fly,budget|Shut down for good in May
+N|Warner Bros.|Paramount,movie studio,Bugs Bunny,Batman,merger|Bought by Paramount in October
+N|MacBook|Apple,laptop,computer,keyboard,touchscreen|Got a touchscreen for the first time
+N|Grand Theft Auto VI|Rockstar,video game,car,steal,Vice City|Out at last after a 13-year wait
+N|Nintendo Switch 2|Mario,console,handheld,video game,Joy-Con|Zelda gave it a huge November
+N|The Legend of Zelda|Link,Nintendo,sword,Hyrule,princess|Ocarina of Time was remade
+N|Pokémon|Pikachu,catch,Ash,ball,cards|Pokopia was one of the year's hit games
+N|PlayStation 5|Sony,Xbox,console,video game,controller|Finally got Grand Theft Auto VI
+N|Fortnite|battle royale,dance,skins,video game,build|Added Drake in December
+N|Starship|rocket,SpaceX,catch,launch,Mars|Both halves were finally caught
+N|Bayeux Tapestry|embroidery,France,England,1066,museum|Traveled to the UK by tunnel, at night
+N|Tall Ship|sail,mast,harbor,pirate,boat|They filled US ports for the 250th
+N|Social Media Ban|kids,phone,Australia,teenager,Instagram|More countries lined up to try one
+N|Infinite Scroll|feed,phone,endless,thumb,app|Landed tech companies in court
+F|Dot Cake|sprinkles,frosting,rainbow,round,New York|The dessert of the year
+F|Kool-Aid Pineapple|fruit,neon,soak,jar,sweet|The snack of the summer
+F|Boy Kibble|beef,rice,dog food,protein,gym|Ground beef and rice in a bowl. That's it
+F|Cabbage|green,leaf,coleslaw,vegetable,head|Pinterest called it, and it happened
+F|Frambled Eggs|scrambled,fried,breakfast,yolk,pan|For people who can't choose
+F|Pickle|cucumber,dill,jar,sour,green|People threw entire parties for them
+F|Cold Foam|coffee,Starbucks,milk,top,iced|Now it comes with protein
+F|Fibermaxxing|beans,bathroom,vegetables,gut,healthy|The other thing everyone ate more of
+F|Protein|muscle,meat,gym,shake,chicken|They put it in everything
+F|Ube|purple,yam,Filipino,dessert,latte|People kept Googling how to say it
+F|Matcha|green,tea,Japan,whisk,latte|Still in everyone's hand
+F|Japanese Cheesecake|yogurt,cookies,fluffy,dessert,fridge|The viral version had two ingredients
+F|Miso|soup,Japanese,soybean,paste,salty|One of the year's trendiest flavors
+F|Banana|yellow,monkey,peel,fruit,bunch|The surprise flavor of the year
+F|Big Arch|McDonald's,burger,CEO,bite,fast food|The CEO's tiny bite went viral
+F|Erewhon|grocery,expensive,smoothie,Los Angeles,organic|Sold a Midnight Sun smoothie
+F|Fricy|fruit,spicy,sweet,pineapple,jalapeño|Fruity plus spicy
+F|Mini Martini|small,drink,olive,gin,glass|Half portions were everywhere
+F|Jelly Shoes|plastic,clear,sandal,nineties,feet|Back on every foot this summer
+F|Knicks Cap|hat,New York,basketball,orange,blue|The hottest fashion item of the spring
+F|Slip Dress|silk,nineties,straps,Carolyn Bessette,thin|Love Story made it the look of the year
+F|Corset|waist,tight,lace,Bridgerton,squeeze|Wuthering Heights brought it back
+F|Boho|hippie,fringe,festival,flowy,Coachella|Properly back in style
+F|Skinny Jeans|tight,denim,pants,millennial,legs|2016 called and we answered
+F|Soccer Jersey|shirt,World Cup,team,number,sports|The uniform of the summer
+F|Bag Charm|purse,keychain,hang,Labubu,accessory|Your purse needed jewelry too
+F|Rhode|Hailey Bieber,lip,skincare,phone case,eye patch|Teens wore the eye patches everywhere
+F|Swatch|watch,Swiss,plastic,time,line|The Royal Pop caused chaos in stores
+F|Clean Girl|slick bun,makeup,minimal,natural,aesthetic|Officially over, said Vogue
+F|Ballet Flats|shoes,dance,tiptoe,heels,Mary Jane|Flats won the year
+F|Cerulean|blue,color,sweater,Prada,Miranda|It's not just blue
+F|Bedazzled|rhinestones,sparkle,gems,glitter,jeans|Kylie Jenner even did it to a cake
+S|Marty Supreme|ping pong,Timothée Chalamet,table tennis,A24,paddle|Awards season's ping-pong movie
+S|Doctor Doom|mask,Robert Downey Jr.,Marvel,villain,cape|The big bad of December's biggest movie
+C|Miranda Priestly|Meryl Streep,Prada,boss,magazine,"That's all"|Back in May, and all over Halloween
+C|Madison Square Garden|New York,Knicks,arena,concert,Taylor Swift|Hosted the wedding of the year
+F|In-N-Out|burger,California,fries,fast food,animal style|Michael B. Jordan brought his Oscar here
+F|Spice Bag|Irish,fries,chicken,takeout,peppers|The Irish takeout that went viral
+F|Dumpling Lasagna|noodles,layers,wonton,Italian,Chinese|Two comfort foods in one pan

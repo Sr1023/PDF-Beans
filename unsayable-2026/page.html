@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unsayable 2026</title>
+<meta name="claude:search" content="A word-guessing party game about 2026 pop culture and news. All __N__ cards, each with a word to guess and five words you can't say. Search, filter by topic, open any card, or play a timed round.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FACE*/
+/*CARD*/
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0f4c3c;color:#f2f7f1;font:450 17px/1.5 Gabarito,'Trebuchet MS',sans-serif}
+main{max-width:1320px;margin:0 auto;padding:36px 20px 64px}
+h1{font-size:clamp(36px,6vw,52px);line-height:1;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
+.lead{margin:0;max-width:56ch;text-wrap:pretty}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.go{background:#ffd23f;color:#17201c;border:0;border-radius:12px;min-height:48px;padding:0 22px;font-weight:700;white-space:nowrap}
+.go:hover{background:#ffdf73}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+details{margin:18px 0 0;max-width:64ch}
+summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+details ol{margin:4px 0 0;padding-left:1.3em}
+details li{margin:4px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px;align-items:center}
+.bar input{background:#fff;color:#17201c;border:0;border-radius:12px;height:44px;padding:0 14px;flex:1 1 170px;max-width:320px;min-width:0}
+.bar input::placeholder{color:#5a6761}
+.chip{background:transparent;border:2px solid #4b8171;border-radius:12px;min-height:44px;padding:0 13px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chip:hover{border-color:#a9c9bd}
+.chip[aria-pressed=true]{background:#f2f7f1;border-color:#f2f7f1;color:#17201c;font-weight:600}
+.chip i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+#count{margin:0 0 16px;font-variant-numeric:tabular-nums}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+#grid button{border:0;padding:0;text-align:left;border-radius:12px;background:#fff;width:100%;transition:transform .15s}
+#grid button:hover{transform:translateY(-4px)}
+.card{border-radius:12px}
+#none{padding:32px 0}
+@media(max-width:560px){main{padding:26px 14px 48px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bar input{max-width:none;flex-basis:100%}}
+dialog{border:0;padding:16px;background:#0f4c3c;color:#f2f7f1;width:100%;max-width:none;height:100%;max-height:none;margin:0}
+dialog[open]{display:flex;align-items:center;justify-content:center}
+dialog::backdrop{background:#0f4c3c}
+.stage{width:min(100%,400px,calc((100dvh - 210px)*56/76))}
+.stage .card{width:100%;border-radius:18px}
+.row{display:flex;gap:10px;margin-top:14px}
+.row button{flex:1;min-height:52px;border-radius:12px;border:2px solid #4b8171;background:transparent;font-weight:600;padding:0 8px}
+.row button:hover{border-color:#a9c9bd}
+.row .go{border:0;background:#ffd23f}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;min-height:44px;font-weight:600;font-variant-numeric:tabular-nums}
+.head .x{background:transparent;border:0;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+#time{font-size:28px;font-weight:800}
+.end h2{font-size:34px;line-height:1.1;margin:0 0 8px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<div><h1>Unsayable 2026</h1>
+<p class="lead">Get your team to guess the word in the bubble. You can't say it, or any of the five words under it. All __N__ cards are about 2026.</p></div>
+<button class="go" id="play">Play a round</button>
+</div>
+<details id="rules"><summary>How to play</summary>
+<ol><li>Split into two teams. One player gives clues while their team guesses.</li>
+<li>You have 60 seconds. Don't say the word, any part of it, or any of the five words below it. No rhymes or acting it out.</li>
+<li>Someone from the other team watches the card and calls it out if you slip.</li>
+<li>One point per word guessed. Lose a point for each slip or skip. Then the other team goes.</li></ol></details>
+<div class="bar"><input id="q" type="search" placeholder="Search the cards" aria-label="Search the cards"><button class="chip" data-k="" aria-pressed="true">All</button></div>
+<p id="count" role="status"></p>
+<div id="grid"></div>
+<p id="none" hidden>No cards match that. Try a shorter search or pick All.</p>
+</main>
+<dialog id="dlg" aria-label="Card">
+<div class="stage" id="stage">
+<div class="head"><span id="info"></span><span id="time" hidden></span><button class="x" id="close">Close</button></div>
+<div class="card" id="big"></div>
+<div class="row" id="nav"><button id="prev">Previous</button><button id="next">Next</button></div>
+<div class="row" id="act" hidden><button id="slip">Slipped</button><button id="skip">Skip</button><button class="go" id="got">Got it</button></div>
+</div>
+<div class="stage end" id="end" hidden><h2 id="score"></h2><p id="sum"></p><div class="row"><button id="done">Back to cards</button><button class="go" id="again">Next team</button></div></div>
+</dialog>
+<script>
+{
+const CARDS="__CARDS__",CATS="__CATS__";
+const $=i=>document.getElementById(i);
+const bar=document.querySelector('.bar');
+bar.insertAdjacentHTML('beforeend',Object.entries(CATS).map(([k,[n,c]])=>`<button class="chip" data-k="${k}" aria-pressed="false" style="--c:${c}"><i></i>${n.replace('&','&amp;')}</button>`).join(''));
+let cat='',shown=[],at=0,mode='',deck=[],tick=0,ends=0,tally=null;
+$('grid').innerHTML=CARDS.map((c,i)=>`<button data-i="${i}"><span class="card" style="display:block">${c[4].replace(/<div/g,'<span').replace(/<\/div>/g,'</span>')}</span></button>`).join('');
+const tiles=[...$('grid').children];
+const hay=CARDS.map(c=>[c[1],...c[2],c[3]].join(' ').toLowerCase());
+function draw(){
+  const q=$('q').value.trim().toLowerCase();shown=[];
+  tiles.forEach((t,i)=>{const ok=(!cat||CARDS[i][0]===cat)&&hay[i].includes(q);t.hidden=!ok;if(ok)shown.push(i)});
+  $('count').textContent=shown.length===1?'1 card':shown.length+' cards';
+  $('none').hidden=shown.length>0;$('play').disabled=!shown.length;
+}
+bar.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;bar.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('q').addEventListener('input',draw);
+const put=i=>{$('big').innerHTML=CARDS[i][4]};
+function panel(m){mode=m;$('stage').hidden=m==='end';$('end').hidden=m!=='end';$('nav').hidden=m!=='view';$('act').hidden=m!=='round';$('time').hidden=m!=='round';if(!$('dlg').open)$('dlg').showModal()}
+function view(n){at=(n+shown.length)%shown.length;put(shown[at]);$('info').textContent=`${at+1} of ${shown.length}`;panel('view')}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(shown.indexOf(+b.dataset.i))});
+$('prev').onclick=()=>view(at-1);$('next').onclick=()=>view(at+1);
+function mix(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function deal(){if(!deck.length)deck=mix([...shown]);put(deck.pop());$('info').textContent=pts(tally.got-tally.slip-tally.skip)}
+const pts=p=>p===1?'1 point':p+' points';
+function start(){tally={got:0,skip:0,slip:0};ends=Date.now()+60000;clearInterval(tick);tick=setInterval(clock,200);panel('round');deal();clock()}
+function clock(){const s=Math.max(0,Math.ceil((ends-Date.now())/1000));$('time').textContent=s;if(!s)finish()}
+function finish(){clearInterval(tick);const p=tally.got-tally.slip-tally.skip;$('score').textContent=pts(p);$('sum').textContent=`${tally.got} guessed, ${tally.skip} skipped, ${tally.slip} slipped.`;panel('end')}
+$('play').onclick=()=>{deck=[];start()};$('again').onclick=start;
+for(const k of ['got','skip','slip'])$(k).onclick=()=>{tally[k]++;deal()};
+const shut=()=>$('dlg').close();$('close').onclick=shut;$('done').onclick=shut;
+$('dlg').addEventListener('close',()=>{clearInterval(tick);const t=mode==='view'?tiles[shown[at]]:$('play');mode='';t.focus()});
+addEventListener('keydown',e=>{if(mode==='view'&&e.key==='ArrowRight')view(at+1);if(mode==='view'&&e.key==='ArrowLeft')view(at-1)});
+draw();
+}
+</script>
+</body>
+</html>
