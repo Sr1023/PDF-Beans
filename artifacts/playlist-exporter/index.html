@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playlist exporter</title>
+<meta name="claude:search" content="A tool that turns an Apple Music library and playlists into a plain song list. You bring in your music from the web player or the Music app, tick the playlists and library to include, and copy or download the songs and artists as TXT, Markdown or CSV. It looks like a record-store crate on a red band, with a live preview. Similar to playlist transfer and music library export tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16101a);--ink:light-dark(#1b1420,#f3eef5);--mute:light-dark(#625868,#b3a8b8);
+--red:light-dark(#d7263d,#b81d33);--red2:light-dark(#a3162a,#7e1222);--card:light-dark(#f7f3f5,#221a26);
+--line:light-dark(#e4dce2,#3a2f3f);--acc:light-dark(#1f7a8c,#5cc2d4);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:var(--on)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+header p{max-width:56ch;margin:12px 0 0;font-size:17px;opacity:.95}
+header svg{width:100%;max-width:330px;justify-self:end}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.steps span{background:var(--red2);padding:6px 12px;border-radius:99px;font-size:14px;font-weight:500}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+section.card{background:var(--card);border-radius:16px;padding:20px}
+section h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--on);font:800 16px Archivo,sans-serif;margin-right:8px;vertical-align:3px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.drop:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--red);border-color:var(--red);color:var(--on)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+textarea,input[type=search],select{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px}
+textarea{min-height:90px;resize:vertical;font-size:14px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.45;overflow-x:auto;max-height:220px;margin:8px 0}
+ol.how{padding-left:20px;margin:0 0 8px;font-size:15px}ol.how li{margin:4px 0}
+label.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--mute)}
+label.drop.over{border-color:var(--acc);color:var(--ink)}
+label.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.status{font-size:14px;margin:10px 0 0;color:var(--acc);font-weight:600;min-height:1.4em}
+.status.err{color:var(--red)}
+.pick{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
+.pick:hover{background:var(--bg)}
+.pick input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.pick b{font-weight:600;flex:1;overflow-wrap:anywhere}
+.pick small{color:var(--mute);font-size:13px;flex:none}
+.lib{border:1px solid var(--line);background:var(--bg);margin-bottom:12px}
+.list{max-height:380px;overflow-y:auto;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.opts{display:grid;gap:12px;margin-bottom:14px}
+.opts label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+.check{display:flex;align-items:center;gap:8px;font-size:15px;min-height:36px}
+.check input{width:18px;height:18px;accent-color:var(--red)}
+.fmt{display:flex;gap:6px}
+.fmt button{flex:1}
+.prev{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto;height:340px;margin:0}
+.total{display:flex;gap:18px;margin:12px 0;flex-wrap:wrap}
+.total div{font-size:13px;color:var(--mute)}.total strong{display:block;font:800 28px Archivo,sans-serif;color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+footer{color:var(--mute);font-size:14px}
+footer .wrap{border-top:1px solid var(--line);padding-top:18px}
+[hidden]{display:none!important}
+@media(max-width:1000px){main .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#s3{grid-column:1/-1}}
+@media(max-width:680px){main .wrap,header .wrap{grid-template-columns:minmax(0,1fr)}header svg{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Playlist exporter</h1>
+    <p>Bring in your Apple Music library and playlists, tick what you want, and get a clean list of every song and artist as TXT, Markdown or CSV.</p>
+    <div class="steps"><span>1 Bring in music</span><span>2 Pick playlists</span><span>3 Export</span></div>
+  </div>
+  <svg viewBox="0 0 330 220" aria-hidden="true">
+    <rect x="150" y="18" width="160" height="186" rx="8" fill="#fff" opacity=".96"/>
+    <g fill="#d7263d" opacity=".85"><rect x="168" y="40" width="96" height="9" rx="4"/><rect x="168" y="66" width="120" height="7" rx="3" opacity=".6"/><rect x="168" y="86" width="104" height="7" rx="3" opacity=".6"/><rect x="168" y="106" width="124" height="7" rx="3" opacity=".6"/><rect x="168" y="126" width="88" height="7" rx="3" opacity=".6"/><rect x="168" y="146" width="112" height="7" rx="3" opacity=".6"/><rect x="168" y="166" width="96" height="7" rx="3" opacity=".6"/></g>
+    <ellipse cx="112" cy="206" rx="90" ry="9" fill="#000" opacity=".18"/>
+    <circle cx="110" cy="110" r="96" fill="#140c12"/>
+    <g fill="none" stroke="#3a2a35" stroke-width="1.4"><circle cx="110" cy="110" r="84"/><circle cx="110" cy="110" r="72"/><circle cx="110" cy="110" r="60"/><circle cx="110" cy="110" r="48"/></g>
+    <path d="M40 70a84 84 0 0 1 60-44" stroke="#fff" stroke-opacity=".25" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="110" cy="110" r="30" fill="#ffd2d8"/><circle cx="110" cy="110" r="30" fill="#d7263d" opacity=".55"/>
+    <circle cx="110" cy="110" r="4" fill="#140c12"/>
+  </svg>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <section class="card" id="s1">
+    <h2><span class="n">1</span>Bring in music</h2>
+    <p class="sub">Claude pages can't sign in to Apple directly, so pick whichever route suits you. Nothing leaves your browser.</p>
+    <div class="tabs" role="group" aria-label="Import route">
+      <button id="tWeb" class="sm" aria-pressed="true">Apple Music web</button>
+      <button id="tApp" class="sm" aria-pressed="false">Music app file</button>
+    </div>
+    <div id="pWeb">
+      <ol class="how">
+        <li>Sign in at <a href="https://music.apple.com" target="_blank" rel="noopener">music.apple.com</a> in Chrome, Edge, Firefox or Safari.</li>
+        <li>Open the browser console (Ctrl+Shift+J, or Cmd+Option+J on Mac; in Safari turn on the Develop menu first).</li>
+        <li>Copy this script, paste it in the console and press Enter. It reads your library and playlists and copies the result.</li>
+        <li>Paste the result in the box below.</li>
+      </ol>
+      <div class="row"><button id="cpScript" class="sm">Copy script</button><span id="cpMsg" class="note"></span></div>
+      <pre id="script"></pre>
+      <textarea id="paste" placeholder="Paste the copied result here"></textarea>
+      <div class="row" style="margin-top:8px"><button id="load" class="pri">Load pasted music</button></div>
+    </div>
+    <div id="pApp" hidden>
+      <ol class="how">
+        <li>Whole library: in the Music app choose File › Library › Export Library… to save <i>Library.xml</i>.</li>
+        <li>One playlist: select it, then File › Library › Export Playlist… and pick Plain Text (.txt).</li>
+        <li>Drop one or more of those files here.</li>
+      </ol>
+      <label class="drop" id="drop">Drop Library.xml or playlist .txt files, or tap to choose
+        <input type="file" id="file" accept=".xml,.txt" multiple>
+      </label>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <section class="card" id="s2">
+    <h2><span class="n">2</span>Pick what to export</h2>
+    <p class="sub" id="srcLine"></p>
+    <label class="pick lib"><input type="checkbox" id="useLib"><b>Library</b><small id="libCount"></small></label>
+    <div class="row">
+      <input type="search" id="q" placeholder="Filter playlists" aria-label="Filter playlists" style="flex:1 1 160px">
+      <button id="all" class="sm">All</button><button id="none" class="sm">None</button>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="card" id="s3">
+    <h2><span class="n">3</span>Export</h2>
+    <div class="opts">
+      <div><label>Format</label>
+        <div class="fmt" role="group" aria-label="Format"><button id="f-txt" class="sm">TXT</button><button id="f-md" class="sm">Markdown</button><button id="f-csv" class="sm">CSV</button></div></div>
+      <div><label for="order">Library order</label>
+        <select id="order"><option value="lib">As in my library</option><option value="artist">By artist, then title</option><option value="title">By song title</option></select></div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="album">Album</label>
+        <label class="check"><input type="checkbox" id="dur">Length</label>
+        <label class="check"><input type="checkbox" id="num">Numbered</label>
+      </div>
+    </div>
+    <div class="total"><div><strong id="tSongs">0</strong>songs</div><div><strong id="tLists">0</strong>sections</div></div>
+    <pre class="prev" id="prev" tabindex="0" aria-label="Export preview"></pre>
+    <div class="row" style="margin-top:12px">
+      <button id="dl" class="pri" hidden>Download file</button>
+      <button id="copy">Copy text</button>
+      <span id="outMsg" class="note"></span>
+    </div>
+    <p class="note">When you pick the library and playlists together, they go in one file, library first, then each playlist under its own heading. In CSV a Section column marks which is which.</p>
+  </section>
+</div></main>
+
+<footer class="band"><div class="wrap">The web script uses the Apple Music web player's own sign-in to read <code>/v1/me/library/songs</code> and <code>/v1/me/library/playlists</code>. Large libraries can take a minute or two. Apple can change its web player at any time; if the script stops working, use the Music app file route.</div></footer>
+
+<script>
+{
+const SCRIPT = `(async () => {
+  const mk = MusicKit.getInstance();
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function all(path) {
+    const out = []; let url = path;
+    while (url) {
+      const [p, q] = url.split('?');
+      const params = Object.fromEntries(new URLSearchParams(q || ''));
+      params.limit = 100;
+      const res = await mk.api.music(p, params);
+      out.push(...(res.data.data || []));
+      url = res.data.next; await sleep(150);
+    }
+    return out;
+  }
+  const t = s => { const a = s.attributes || {}; return { n: a.name || '', a: a.artistName || '', al: a.albumName || '', d: a.durationInMillis || 0 }; };
+  console.log('Reading library songs…');
+  const songs = await all('/v1/me/library/songs');
+  console.log(songs.length + ' songs. Reading playlists…');
+  const pls = await all('/v1/me/library/playlists');
+  const playlists = [];
+  for (const [i, p] of pls.entries()) {
+    let tracks = [];
+    try { tracks = await all('/v1/me/library/playlists/' + p.id + '/tracks'); } catch (e) {}
+    playlists.push({ name: p.attributes.name, tracks: tracks.map(t) });
+    console.log('Playlist ' + (i + 1) + '/' + pls.length + ': ' + p.attributes.name);
+  }
+  const data = JSON.stringify({ source: 'Apple Music web', library: songs.map(t), playlists });
+  copy(data);
+  console.log('Done: copied ' + songs.length + ' songs and ' + playlists.length + ' playlists. Paste them into the exporter.');
+})();`;
+
+const SAMPLE = {source:'Sample library',library:[
+["Midnight City","M83","Hurry Up, We're Dreaming",243000],["Dreams","Fleetwood Mac","Rumours",257000],["Redbone","Childish Gambino","Awaken, My Love!",327000],["Electric Feel","MGMT","Oracular Spectacular",229000],["Pink + White","Frank Ocean","Blonde",184000],["Feel It Still","Portugal. The Man","Woodstock",163000],["Do I Wanna Know?","Arctic Monkeys","AM",272000],["Get Lucky","Daft Punk","Random Access Memories",369000],["Lovely Day","Bill Withers","Menagerie",254000],["Breathe Deeper","Tame Impala","The Slow Rush",372000]
+].map(([n,a,al,d])=>({n,a,al,d})),playlists:[
+{name:'Road trip',tracks:[]},{name:'Late night',tracks:[]},{name:'Sunday morning',tracks:[]}]};
+SAMPLE.playlists[0].tracks=[7,1,5,8].map(i=>SAMPLE.library[i]);
+SAMPLE.playlists[1].tracks=[0,2,4,9].map(i=>SAMPLE.library[i]);
+SAMPLE.playlists[2].tracks=[8,1,4].map(i=>SAMPLE.library[i]);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data = SAMPLE, st = {lib:true, sel:{0:true,1:true}, fmt:'txt', order:'lib', album:false, dur:false, num:true, q:''};
+
+function setStatus(msg, err){ const s=$('status'); s.textContent=msg; s.className='status'+(err?' err':''); }
+function norm(d){
+  const tr = x => ({n:String(x.n??x.name??''), a:String(x.a??x.artist??''), al:String(x.al??x.album??''), d:+(x.d||0)||0});
+  return {source:String(d.source||'Imported'), library:(d.library||[]).map(tr), playlists:(d.playlists||[]).map(p=>({name:String(p.name||'Untitled'), tracks:(p.tracks||[]).map(tr)}))};
+}
+function useData(d, msg){ data=norm(d); st.lib=data.library.length>0; st.sel={}; data.playlists.forEach((p,i)=>st.sel[i]=true); setStatus(msg); render(); }
+
+// ---- Music app Library.xml (plist) ----
+function plist(node){
+  if(!node) return null;
+  switch(node.tagName){
+    case 'dict': { const o={}; const k=[...node.children]; for(let i=0;i<k.length;i+=2) o[k[i].textContent]=plist(k[i+1]); return o; }
+    case 'array': return [...node.children].map(plist);
+    case 'integer': case 'real': return +node.textContent;
+    case 'true': return true; case 'false': return false;
+    default: return node.textContent;
+  }
+}
+function fromXML(text){
+  const doc = new DOMParser().parseFromString(text,'application/xml');
+  const root = doc.querySelector('plist > dict');
+  if(!root) throw new Error('This XML file is not a Music library export.');
+  const p = plist(root), T = p.Tracks||{};
+  const tr = t => ({n:t.Name||'', a:t.Artist||t['Album Artist']||'', al:t.Album||'', d:t['Total Time']||0});
+  const library = Object.values(T).filter(t=>!t.Movie && !t['TV Show'] && !t.Podcast && !t['Music Video']).map(tr);
+  const playlists = (p.Playlists||[]).filter(l=>!l.Master && !l['Distinguished Kind'] && !l.Folder && l.Visible!==false)
+    .map(l=>({name:l.Name, tracks:(l['Playlist Items']||[]).map(x=>T[x['Track ID']]).filter(Boolean).map(tr)}));
+  return {source:'Music app library file', library, playlists};
+}
+function fromTXT(text, fname){
+  const lines = text.replace(/\r/g,'').split('\n').filter(Boolean);
+  const head = lines.shift().split('\t'), ix = k => head.indexOf(k);
+  const iN=ix('Name'), iA=ix('Artist'), iAl=ix('Album'), iT=ix('Time');
+  if(iN<0) throw new Error(fname+' is not a Music playlist text export.');
+  return {name:fname.replace(/\.txt$/i,''), tracks:lines.map(l=>{const c=l.split('\t'); return {n:c[iN]||'', a:c[iA]||'', al:iAl<0?'':c[iAl]||'', d:iT<0?0:(+c[iT]||0)*1000};})};
+}
+async function readText(f){
+  const b = new Uint8Array(await f.arrayBuffer());
+  const enc = (b[0]===0xFF&&b[1]===0xFE)?'utf-16le':(b[0]===0xFE&&b[1]===0xFF)?'utf-16be':'utf-8';
+  return new TextDecoder(enc).decode(b).replace(/^\uFEFF/,'');
+}
+async function onFiles(files){
+  try{
+    let lib=null; const pls=[];
+    for(const f of files){
+      const t = await readText(f);
+      if(/^\s*<\?xml|<plist/i.test(t)){ const x=fromXML(t); lib=x.library; pls.push(...x.playlists); }
+      else pls.push(fromTXT(t, f.name));
+    }
+    useData({source: lib?'Music app library file':'Music app playlist files', library: lib||[], playlists: pls},
+      `Loaded ${lib?lib.length+' library songs and ':''}${pls.length} playlist${pls.length===1?'':'s'}.`);
+  }catch(e){ setStatus(e.message||'Could not read that file.', true); }
+}
+
+// ---- output ----
+const ms = d => { if(!d) return ''; const s=Math.round(d/1000); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+function sections(){
+  const out=[];
+  if(st.lib && data.library.length){
+    let t=[...data.library];
+    const c=(x,y)=>x.localeCompare(y,undefined,{sensitivity:'base'});
+    if(st.order==='artist') t.sort((x,y)=>c(x.a,y.a)||c(x.al,y.al)||c(x.n,y.n));
+    if(st.order==='title') t.sort((x,y)=>c(x.n,y.n)||c(x.a,y.a));
+    out.push({kind:'Library', name:'Library', tracks:t});
+  }
+  data.playlists.forEach((p,i)=>{ if(st.sel[i]) out.push({kind:'Playlist', name:p.name, tracks:p.tracks}); });
+  return out;
+}
+function build(){
+  const S=sections(), both=S.some(s=>s.kind==='Library')&&S.some(s=>s.kind==='Playlist');
+  const extra = t => [st.album&&t.al, st.dur&&ms(t.d)].filter(Boolean);
+  if(st.fmt==='csv'){
+    const q=v=>{v=String(v??''); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+    const cols=['Section','Playlist','Position','Title','Artist'].concat(st.album?['Album']:[],st.dur?['Length']:[]);
+    const rows=[cols];
+    S.forEach(s=>s.tracks.forEach((t,i)=>rows.push([s.kind, s.kind==='Playlist'?s.name:'', i+1, t.n, t.a].concat(st.album?[t.al]:[],st.dur?[ms(t.d)]:[]))));
+    return rows.map(r=>r.map(q).join(',')).join('\n')+'\n';
+  }
+  const L=[];
+  if(st.fmt==='md'){
+    L.push('# Apple Music export','');
+    let part='';
+    S.forEach(s=>{
+      if(both && s.kind!==part){ part=s.kind; if(s.kind==='Playlist') L.push('# Playlists',''); }
+      L.push('## '+s.name+` (${s.tracks.length} song${s.tracks.length===1?"":"s"})`,'');
+      s.tracks.forEach((t,i)=>{ const x=extra(t); L.push(`${st.num?(i+1)+'.':'-'} **${t.n.replace(/([*_`])/g,'\\$1')}** — ${t.a}${x.length?' · '+x.join(' · '):''}`); });
+      L.push('');
+    });
+  } else {
+    let part='';
+    S.forEach(s=>{
+      if(both && s.kind!==part){ part=s.kind; L.push('#'.repeat(40), (s.kind==='Library'?'LIBRARY':'PLAYLISTS'), '#'.repeat(40), ''); }
+      L.push(`${s.name} (${s.tracks.length} song${s.tracks.length===1?"":"s"})`, '='.repeat(Math.min(60, s.name.length+12)));
+      s.tracks.forEach((t,i)=>{ const x=extra(t); L.push(`${st.num?(i+1)+'. ':''}${t.n} - ${t.a}${x.length?' ('+x.join(', ')+')':''}`); });
+      L.push('');
+    });
+  }
+  return L.join('\n');
+}
+
+function render(){
+  $('srcLine').textContent = `From ${data.source}: ${data.library.length} library songs, ${data.playlists.length} playlists.` + (data===SAMPLE?' This is sample music until you load your own.':'');
+  $('libCount').textContent = data.library.length+' songs';
+  $('useLib').checked = st.lib; $('useLib').disabled = !data.library.length;
+  const q = st.q.toLowerCase();
+  $('list').innerHTML = data.playlists.map((p,i)=> p.name.toLowerCase().includes(q) ?
+    `<label class="pick"><input type="checkbox" data-i="${i}" ${st.sel[i]?'checked':''}><b>${esc(p.name)}</b><small>${p.tracks.length}</small></label>` : '').join('')
+    || `<p class="note">${data.playlists.length?'No playlists match.':'No playlists in this import.'}</p>`;
+  ['txt','md','csv'].forEach(f=>$('f-'+f).setAttribute('aria-pressed', st.fmt===f));
+  $('order').value=st.order; $('album').checked=st.album; $('dur').checked=st.dur; $('num').checked=st.num;
+  $('num').parentElement.hidden = st.fmt==='csv';
+  const S=sections();
+  $('tSongs').textContent = S.reduce((n,s)=>n+s.tracks.length,0).toLocaleString();
+  $('tLists').textContent = S.length;
+  const txt = build();
+  $('prev').textContent = S.length ? (txt.length>60000 ? txt.slice(0,60000)+'\n… preview cut short; the file has everything.' : txt) : 'Tick the library or a playlist to see the export.';
+  window.claude?.hot?.snapshot?.(()=>({st, data: data===SAMPLE?null:(JSON.stringify(data).length<3e6?data:null)}));
+}
+
+function fname(){ const S=sections(); const base = S.length===1 ? S[0].name : (S.some(s=>s.kind==='Library')&&S.length>1?'library-and-playlists':'playlists');
+  return 'apple-music-'+base.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase().slice(0,60)+'.'+st.fmt; }
+
+// ---- events ----
+$('script').textContent = SCRIPT;
+$('tWeb').onclick=()=>{ $('pWeb').hidden=false; $('pApp').hidden=true; $('tWeb').setAttribute('aria-pressed',true); $('tApp').setAttribute('aria-pressed',false); };
+$('tApp').onclick=()=>{ $('pWeb').hidden=true; $('pApp').hidden=false; $('tWeb').setAttribute('aria-pressed',false); $('tApp').setAttribute('aria-pressed',true); };
+async function copyText(t, el){ try{ await navigator.clipboard.writeText(t); el.textContent='Copied.'; }catch(e){ el.textContent='Copy was blocked; select the text and copy it yourself.'; } }
+$('cpScript').onclick=()=>copyText(SCRIPT,$('cpMsg'));
+$('load').onclick=()=>{
+  const v=$('paste').value.trim();
+  if(!v) return setStatus('Paste the result from the console first.', true);
+  try{ const d=JSON.parse(v); if(!d.library&&!d.playlists) throw 0;
+    useData(d, `Loaded ${d.library?.length||0} library songs and ${d.playlists?.length||0} playlists.`); $('paste').value=''; }
+  catch(e){ setStatus('That text is not the script\'s result. Run the script again and paste exactly what it copied.', true); }
+};
+$('file').onchange=e=>e.target.files.length&&onFiles([...e.target.files]);
+const dz=$('drop');
+dz.ondragover=e=>{e.preventDefault(); dz.classList.add('over');};
+dz.ondragleave=()=>dz.classList.remove('over');
+dz.ondrop=e=>{e.preventDefault(); dz.classList.remove('over'); onFiles([...e.dataTransfer.files]);};
+$('useLib').onchange=e=>{st.lib=e.target.checked; render();};
+$('list').onchange=e=>{const i=e.target.dataset.i; if(i!=null){st.sel[i]=e.target.checked; render();}};
+$('q').oninput=e=>{st.q=e.target.value; render();};
+$('all').onclick=()=>{data.playlists.forEach((p,i)=>{if(p.name.toLowerCase().includes(st.q.toLowerCase())) st.sel[i]=true;}); render();};
+$('none').onclick=()=>{st.sel={}; render();};
+['txt','md','csv'].forEach(f=>$('f-'+f).onclick=()=>{st.fmt=f; render();});
+$('order').onchange=e=>{st.order=e.target.value; render();};
+['album','dur','num'].forEach(k=>$(k).onchange=e=>{st[k]=e.target.checked; render();});
+$('copy').onclick=()=>sections().length?copyText(build(),$('outMsg')):($('outMsg').textContent='Pick something first.');
+
+let downloads=null;
+$('dl').onclick=async()=>{
+  if(!sections().length) return $('outMsg').textContent='Pick something first.';
+  try{ await downloads.save({filename:fname(), data:build()}); $('outMsg').textContent='Saved.'; }
+  catch(e){ $('outMsg').textContent = e?.code==='declined'?'Download cancelled.': e?.code==='rate_limited'?'A save prompt is already open.':'Download isn\'t available here. Use Copy text instead.';
+    if(['unavailable','host_unavailable','not_granted','capability_disabled','capability_removed'].includes(e?.code)) $('dl').hidden=true; }
+};
+window.claude?.use?.('downloads').then(d=>{ downloads=d; $('dl').hidden=!d; }).catch(()=>{});
+
+const start = saved => { if(saved?.st) st={...st, ...saved.st}; if(saved?.data) data=norm(saved.data); render(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
